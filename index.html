@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--
+      CSP 说明：
+      - 接口地址由用户在界面上配置，因此 connect-src 放开了任意 http/https；
+        若要收紧，请改成你自己的后端域名（例如 https://api.example.com）。
+      - style-src 需要 'unsafe-inline'：Vue 会注入 scoped 样式与内联 style 属性。
+      - img-src 需要 data:/blob:：抓帧与留证走 canvas 的 dataURL。
+    -->
+    <!-- 'wasm-unsafe-eval' 只放开页面内编译 WebAssembly（本地兜底用的 MediaPipe 运行时），
+         不放宽 eval()，也不给任何外部脚本执行权限。 -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self' 'wasm-unsafe-eval';
+               style-src 'self' 'unsafe-inline';
+               img-src 'self' data: blob:;
+               media-src 'self' blob: mediastream:;
+               connect-src 'self' https: http: ws: wss:;
+               font-src 'self' data:;
+               worker-src 'self' blob:;
+               object-src 'none';
+               base-uri 'self';
+               form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#080d18" />
+    <meta name="description" content="VisionSentry 视觉哨兵：摄像头实时抓帧送检视觉模型，按自定义条件与阈值触发告警的 AI 视觉监控前端。" />
+    <link rel="icon" type="image/svg+xml" href="/vision-sentry-vender/favicon.svg" />
+    <link rel="manifest" href="/vision-sentry-vender/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/vision-sentry-vender/favicon.svg" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="视觉哨兵" />
+    <title>VisionSentry · 视觉哨兵</title>
+    <script type="module" crossorigin src="/vision-sentry-vender/assets/index-BhlvmKkh.js"></script>
+    <link rel="stylesheet" crossorigin href="/vision-sentry-vender/assets/index-8RQaHCvT.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

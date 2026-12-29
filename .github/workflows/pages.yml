@@ -1,0 +1,43 @@
+name: Deploy static site to GitHub Pages
+
+# 这个仓库只放构建产物：前端源码在 vision-sentry 项目里，
+# 本机 `npm run build` 出 dist 后同步到这里提交，Action 只负责发布，不再编译。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只跑一个发布；新提交打断排队中的旧发布
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 仓库根就是站点根：index.html / assets / mediapipe-wasm / sw.js
+      # upload-pages-artifact 会自动排除 .git 与 .github
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

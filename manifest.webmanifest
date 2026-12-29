@@ -1,0 +1,26 @@
+{
+  "name": "VisionSentry · 视觉哨兵",
+  "short_name": "视觉哨兵",
+  "description": "摄像头实时抓帧送检视觉模型，按自定义条件与阈值触发告警的 AI 视觉监控前端。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050911",
+  "theme_color": "#080d18",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
