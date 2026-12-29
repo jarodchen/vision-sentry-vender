@@ -36,34 +36,6 @@ Vue 3 + Vite，hash 路由，无 UI 框架；留证存 IndexedDB；Service Worke
 
 仓库根就是站点根，没有 `dist/` 这一层。
 
-## 怎么更新这个演示站
-
-在源码仓库构建演示产物，然后把产物同步到这里提交：
-
-```bash
-# 1. 源码仓库：构建演示版（base 必须是 Pages 的项目子路径）
-VITE_BASE=/vision-sentry-vender/ npm run build:mock
-
-# 2. 删掉旧的 assets（文件名带 hash，不删会一直堆着），再拷新产物
-rm -rf assets && cp -r dist-mock/* .
-
-# 3. 提交推送，Action 自动发布
-git add -A && git commit -m "deploy: 同步演示构建" && git push
-```
-
-Windows PowerShell 对应命令：
-
-```powershell
-$env:VITE_BASE = '/vision-sentry-vender/'
-npm run build:mock
-Remove-Item -Recurse -Force assets
-Copy-Item -Path dist-mock\* -Destination . -Recurse -Force
-```
-
-仓库改名或换自定义域名后必须用对应的 `VITE_BASE` 重新构建，否则 CSS/JS 会 404。
-
-Pages 的设置只需一次：Settings → Pages → Source 选 **GitHub Actions**。
-
 ## 许可
 
 Apache License 2.0，见 `LICENSE`。
